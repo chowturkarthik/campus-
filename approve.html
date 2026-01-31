@@ -1,0 +1,25 @@
+<h2>Pending Student Approvals</h2>
+<ul id="list"></ul>
+
+<script>
+fetch("http://localhost:3000/pending")
+.then(res=>res.json())
+.then(data=>{
+  data.forEach(u=>{
+    list.innerHTML+=`
+    <li>${u.email}
+    <button onclick="approve('${u.email}')">Approve</button>
+    </li>`;
+  });
+});
+
+function approve(email){
+  fetch("http://localhost:3000/approve",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({email})
+  });
+  alert("Approved");
+}
+</script>
+

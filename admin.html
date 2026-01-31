@@ -1,0 +1,21 @@
+<div class="container">
+<h2>Admin Login</h2>
+
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+
+<button onclick="adminLogin()">Login</button>
+</div>
+
+<script>
+function adminLogin(){
+  if(user.value==="chairman" && pass.value==="8179849"){
+    window.location="chairman.html";
+  }
+  else if(user.value==="registrar" && pass.value==="reg@123"){
+    window.location="approve.html";
+  }
+  else alert("Invalid Admin Credentials");
+}
+</script>
+
